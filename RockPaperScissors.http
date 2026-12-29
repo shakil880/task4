@@ -1,0 +1,21 @@
+@RockPaperScissors_HostAddress = http://localhost:5036
+
+POST {{RockPaperScissors_HostAddress}}/api/rounds
+Content-Type: application/json
+
+{
+  "moves": ["Rock", "Paper", "Scissors"]
+}
+
+###
+
+@roundId = paste-round-id-here
+
+POST {{RockPaperScissors_HostAddress}}/api/rounds/{{roundId}}/play
+Content-Type: application/json
+
+{
+  "move": "Rock"
+}
+
+###

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rock Paper Scissors</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body { background: #111827; }
+    .move { min-height: 7rem; }
+    .settings-row.dragging { opacity: .4; }
+  </style>
+</head>
+<body class="min-h-screen p-5 text-slate-100">
+  <main class="mx-auto max-w-xl">
+    <header class="mb-8 flex items-center justify-between border-b border-slate-700 pb-4">
+      <h1 class="text-xl font-bold">Rock Paper Scissors</h1>
+      <button id="open-settings" class="rounded border border-slate-600 px-3 py-2 hover:bg-slate-800">Settings</button>
+    </header>
+
+    <section class="rounded-lg bg-slate-800 p-5">
+      <p id="status" class="mb-4 text-slate-300">Start a round to make your choice.</p>
+      <div id="moves" class="grid grid-cols-1 gap-3 sm:grid-cols-3"></div>
+      <button id="start-round" class="mt-4 rounded bg-lime-400 px-4 py-2 font-semibold text-slate-950 hover:bg-lime-300">Start round</button>
+      <p id="commitment" class="mt-3 break-all text-xs text-slate-400" hidden></p>
+
+      <section id="result" class="mt-5 border-t border-slate-700 pt-4" hidden aria-live="polite">
+        <h2 id="result-title" class="text-xl font-bold"></h2>
+        <p id="result-text" class="mt-1 text-slate-300"></p>
+        <details class="mt-4 text-sm">
+          <summary class="cursor-pointer">Check computer's move</summary>
+          <p id="proof-status" class="mt-2"></p>
+          <dl id="proof" class="mt-2 space-y-2 break-all text-xs text-slate-400"></dl>
+        </details>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="settings" class="w-[min(92vw,32rem)] rounded-lg bg-slate-800 p-5 text-slate-100 backdrop:bg-black/70">
+    <h2 class="text-xl font-bold">Moves and rules</h2>
+    <p class="my-3 text-sm text-slate-300">Each move beats the moves before it in this list. Drag to reorder. Use an odd number of moves.</p>
+    <div id="settings-moves" class="space-y-2"></div>
+    <p id="settings-error" class="mt-2 text-sm text-rose-300" role="alert"></p>
+    <div class="mt-3 flex gap-2">
+      <button id="add-moves" class="rounded border border-slate-600 px-3 py-2 hover:bg-slate-700">Add two</button>
+      <button id="remove-moves" class="rounded border border-slate-600 px-3 py-2 hover:bg-slate-700">Remove two</button>
+    </div>
+    <div class="mt-5 flex justify-end gap-2">
+      <button id="cancel-settings" class="rounded px-3 py-2 text-slate-300 hover:bg-slate-700">Cancel</button>
+      <button id="save-settings" class="rounded bg-lime-400 px-3 py-2 font-semibold text-slate-950 hover:bg-lime-300">Save</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
